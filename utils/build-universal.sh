@@ -17,5 +17,4 @@ MKTGZ_SCRIPT=`dirname "$0"`/macos-make-tarball.sh
 
 PKG_TYPE=`echo 'cat(.Platform$pkgType)' | $R_CMD --no-echo`
 
-$MKTGZ_SCRIPT "$R_LIBS/$pkgname"
-
+$MKTGZ_SCRIPT "$R_LIBS/$pkgname" "$PKG_TYPE"
