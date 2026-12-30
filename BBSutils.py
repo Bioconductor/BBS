@@ -99,7 +99,8 @@ pkgType2FileExt = {
     'mac.binary.sonoma-arm64': "tgz",
     'mac.binary.leopard': "tgz",
     'mac.binary.mavericks': "tgz",
-    'mac.binary.el-capitan': "tgz"
+    'mac.binary.el-capitan': "tgz",
+    'macos.binary.arm64': "tar.xz"
 }
 
 def getNodeSpec(node_hostname, key, key_is_optional=False):
@@ -119,6 +120,11 @@ def getSourceNode():
             source_machines.append(nn)
     return source_machines[0]
 
+def getBinPkgFileName(node_hostname, pkg, version):
+    if getNodeSpec(node_hostname, 'pkgType') == "macos.binary.arm64":
+        return "%s_%s_R_macos-arm64.tar.xz" % (pkg, version)
+    fileext = getNodeSpec(node_hostname, 'pkgFileExt')
+    return "%s_%s.%s" % (pkg, version, fileext)
 
 ##############################################################################
 ### copyTheDamnedThingNoMatterWhat()

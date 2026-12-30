@@ -776,8 +776,8 @@ def prepare_STAGE5_job_queue(srcpkg_paths, out_dir):
         cmd = BBSbase.getSTAGE5cmd(srcpkg_path)
         pkg = bbs.parse.get_pkgname_from_srcpkg_path(srcpkg_path)
         version = bbs.parse.get_version_from_srcpkg_path(srcpkg_path)
-        fileext = BBSutils.getNodeSpec(BBSvars.node_hostname, 'pkgFileExt')
-        binpkg_file = "%s_%s.%s" % (pkg, version, fileext)
+        binpkg_file = BBSutils.getBinPkgFileName(BBSvars.node_hostname, pkg,
+                                                 version)
         pkgdumps_prefix = pkg + '.' + stage
         pkgdumps = BBSbase.PkgDumps(binpkg_file, pkgdumps_prefix)
         job = BBSbase.BuildPkg_Job(pkg, version, cmd, pkgdumps, out_dir)

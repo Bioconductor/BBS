@@ -79,7 +79,6 @@ def copy_outgoing_pkgs(products_in_subdir, source_node):
         sys.exit('ERROR: Invalid relative path to fresh pkgs %s (must be of the form node/subdir)' % products_in_subdir)
     node_id = tmp[0]
     node_hostname = node_id.split('-')[0]
-    fileext = BBSutils.getNodeSpec(node_hostname, 'pkgFileExt')
     srcdir  = os.path.join(BBSvars.products_in_rdir.path, products_in_subdir)
     if not os.path.exists(srcdir):
         errmsg = "Directory '%s' does not exist!\n\n" % srcdir + \
@@ -109,7 +108,7 @@ def copy_outgoing_pkgs(products_in_subdir, source_node):
         dcf_record = meat_index[pkg]
         version = dcf_record['Version']
         ## Copy pkg from 'srcdir'.
-        pkg_file = '%s_%s.%s' % (pkg, version, fileext)
+        pkg_file = BBSutils.getBinPkgFileName(node_hostname, pkg, version)
         pkg_path = os.path.join(srcdir, pkg_file)
         print('BBS> [stage6b]   - copying %s to OUTGOING folder ...' % pkg_path)
         if os.path.exists(pkg_path):

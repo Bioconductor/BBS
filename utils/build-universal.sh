@@ -11,8 +11,10 @@
 # Last modified: 2007-08-11
 
 INST_SCRIPT=`dirname "$0"`/macosx-inst-pkg.sh
-MKTGZ_SCRIPT=`dirname "$0"`/macosx-make-tgz.sh
+MKTGZ_SCRIPT=`dirname "$0"`/macos-make-tarball.sh
 
 . $INST_SCRIPT
 
-$MKTGZ_SCRIPT "$R_LIBS/$pkgname"
+PKG_TYPE=`echo 'cat(.Platform$pkgType)' | $R_CMD --no-echo`
+
+$MKTGZ_SCRIPT "$R_LIBS/$pkgname" "$PKG_TYPE"

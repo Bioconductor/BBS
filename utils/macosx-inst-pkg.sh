@@ -148,6 +148,10 @@ fix_dylib_links()
     # files shipped with R.
     for dylib_file in $DYLIB_FILES; do
         old_dylib="$LOCAL_DYLIB_DIR/$dylib_file"
+        # Skip libraries that this .so file does not link to
+        if ! otool -L "$so_file" | grep -q "$old_dylib"; then
+            continue
+        fi
         new_dylib="$R_lib_dir/$dylib_file"
         if [ ! -f "$new_dylib" ]; then
             echo "ERROR: R installation problem: File $new_dylib not found!"
