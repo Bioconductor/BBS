@@ -59,10 +59,10 @@ allnodes = {
                     'Platform': "x86_64-linux-gnu",
                     'pkgType' : "source",
                     'encoding': "utf_8"},
-    'kjohnson3':   {'OS'      : "macOS 13.7.7 Ventura",
+    'kjohnson3':   {'OS'      : "macOS 26.3.1 Tahoe",
                     'Arch'    : "arm64",
-                    'Platform': "arm64-apple-darwin22.6.0",
-                    'pkgType' : "mac.binary.big-sur-arm64",
+                    'Platform': "arm64-apple-darwin25.3.0",
+                    'pkgType' : "macos.binary.arm64",
                     'encoding': "utf-8"},
     'lconway':     {'OS'      : "macOS 12.7.6 Monterey",
                     'Arch'    : "x86_64",
@@ -83,3 +83,4 @@ allnodes = {
                     'encoding': "utf-8",
                     'displayOnHTMLReport': "See Martin Grigorov's <a target=\"_blank\" href=\"https://bioconductor.github.io/biocblog/posts/2023-06-09-debug-linux-arm64-on-docker/\">blog post</a> for how to debug Linux ARM64 related issues on a x86_64 host."}
 }
+
